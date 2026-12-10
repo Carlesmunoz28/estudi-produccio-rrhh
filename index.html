@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudi · Funció de producció i Recursos humans</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2937;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;margin:.4em 0 .1em}
+.sub{color:#6b7280;margin:0 0 1em}
+.part{margin:28px 0 8px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:700}
+nav.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0}
+nav.idx a{display:block;padding:12px 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+section.topic{--c:#111827;--cs:#f3f4f6;margin:34px 0;border:2px solid var(--cs);border-radius:16px;overflow:hidden}
+.th{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));color:#fff;padding:18px 20px}
+.th h2{margin:0;font-size:1.35rem}.th p{margin:.2em 0 0;opacity:.92}
+.tb{padding:6px 20px 20px}
+.tb h3{border-left:5px solid var(--c);padding-left:10px;margin:1.3em 0 .5em;font-size:1.1rem}
+.tb b,.tb strong{color:var(--c)}
+.tb ul{padding-left:1.2em}.tb li::marker{color:var(--c)}
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--cs)}
+.box.warn{background:#fef3c7;border-left:5px solid #d97706}
+.box.key{background:#ecfdf5;border-left:5px solid #059669}
+.box.mem{background:#eef2ff;border-left:5px solid #4f46e5}
+.box.ex{background:var(--cs);border-left:5px solid var(--c)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.chip{background:var(--cs);border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.arr{color:var(--c);font-weight:800}
+.f{font-family:ui-monospace,Consolas,monospace;background:#fff;border:1.5px dashed var(--c);border-radius:10px;padding:8px 12px;display:inline-block;margin:4px 0;font-weight:600;color:var(--c)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--c);color:#fff;padding:7px 8px;text-align:left}
+td{border-bottom:1px solid #e5e7eb;padding:7px 8px;vertical-align:top}
+.ok{color:#15803d;font-weight:700}.ko{color:#b91c1c;font-weight:700}
+.quiz{border:2px solid var(--c);border-radius:14px;padding:14px;margin-top:22px}
+.quiz h4{margin:0 0 8px;color:var(--c)}
+.q{margin:14px 0;padding-bottom:12px;border-bottom:1px dashed #e5e7eb}
+.q p{margin:.2em 0 .5em;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button,.btn{font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer}
+.opts button:hover{border-color:var(--c)}
+.opts.vf{grid-template-columns:1fr 1fr}.opts.vf button{text-align:center;font-weight:600}
+.opts button.right{background:#dcfce7;border-color:#16a34a}
+.opts button.wrong{background:#fee2e2;border-color:#dc2626}
+.opts button.sel{border-color:#111827;background:#f3f4f6}
+.expl{display:none;margin-top:8px;font-size:.92rem;padding:8px 10px;border-radius:8px;background:#f9fafb}
+.expl.show{display:block}
+.score{font-weight:700;margin-top:6px}
+.btn{background:var(--c);color:#fff;border:none;font-weight:700;text-align:center;padding:10px 16px}
+.btn.alt{background:#fff;color:var(--c);border:2px solid var(--c)}
+textarea,input[type=number],input[type=text]{font:inherit;width:100%;padding:10px;border-radius:10px;border:1.5px solid #d1d5db}
+input[type=number]{width:160px}
+.model{display:none;margin-top:8px}.model.show{display:block}
+.bar{height:12px;border-radius:6px;background:#e5e7eb;overflow:hidden}.bar i{display:block;height:100%}
+.grade{font-size:2.4rem;font-weight:800}
+.prob{border:1.5px solid #e5e7eb;border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.small{font-size:.88rem;color:#6b7280}
+.top{position:fixed;right:14px;bottom:14px;background:#111827;color:#fff;border-radius:999px;width:46px;height:46px;display:grid;place-items:center;text-decoration:none;font-size:1.3rem}
+.svgc{width:100%;max-width:560px;display:block;margin:8px auto}
+</style>
+</head>
+<body>
+<div class="wrap" id="inici">
+<h1>📘 Economia de l'empresa</h1>
+<p class="sub">Funció de producció (eficiència, productivitat, costos, punt mort, comprar o produir) · Unitat 6: la gestió de recursos humans</p>
+<div class="box key" style="--c:#059669">🔑 <b style="color:#059669">Com fer-la servir:</b> llegeix cada tema, fes el test ràpid de baix i, al final, practica els <b style="color:#059669">problemes amb números</b> (es generen de nou cada vegada) i fes l'<b style="color:#059669">examen final</b>.</div>
+<div class="part">Part 1 · Funció de producció</div>
+<nav class="idx" id="nav1"></nav>
+<div class="part">Part 2 · Recursos humans (U6)</div>
+<nav class="idx" id="nav2"></nav>
+<div class="part">Repàs i examen</div>
+<nav class="idx">
+<a href="#formules" style="background:#111827">🧮 Fórmules i esquemes</a>
+<a href="#problemes" style="background:#0f766e">✏️ Problemes amb números</a>
+<a href="#desenv" style="background:#7c3aed">📝 Desenvolupament</a>
+<a href="#examen" style="background:#b91c1c">🎯 Examen final</a>
+</nav>
+<div id="topics"></div>
+
+<!-- FÓRMULES -->
+<section class="topic" id="formules" style="--c:#111827;--cs:#f3f4f6">
+<div class="th"><h2>🧮 Fórmules i esquemes</h2><p>Tot el que has de saber de memòria per als problemes</p></div>
+<div class="tb">
+<div class="tw"><table>
+<tr><th>Concepte</th><th>Fórmula</th><th>Com s'interpreta</th></tr>
+<tr><td>Productivitat d'un factor</td><td>Producció ÷ quantitat de factor</td><td>Unitats per treballador, per màquina o per hora</td></tr>
+<tr><td>Productivitat global (PG)</td><td>(Q · preu venda) ÷ (factors · cost)</td><td>€ de valor obtingut per cada € de cost</td></tr>
+<tr><td>Índex de PG (IPG)</td><td>PG₁ ÷ PG₀</td><td>&gt;1 puja · &lt;1 baixa</td></tr>
+<tr><td>Taxa de variació (TVPG)</td><td>(IPG − 1)·100 = (PG₁ − PG₀)/PG₀ · 100</td><td>% que ha pujat o baixat</td></tr>
+<tr><td>Cost total</td><td>CT = CF + CV = CF + CVu·Q</td><td></td></tr>
+<tr><td>Cost mitjà</td><td>CT ÷ Q</td><td>Cost per unitat</td></tr>
+<tr><td>Cost marginal</td><td>ΔCT ÷ ΔQ</td><td>Cost de les últimes unitats</td></tr>
+<tr><td>Ingrés total</td><td>IT = P · Q</td><td></td></tr>
+<tr><td>Benefici</td><td>B = IT − CT</td><td>&gt;0 beneficis · &lt;0 pèrdues</td></tr>
+<tr><td>Punt mort</td><td>Q* = CF ÷ (P − CVu)</td><td>Unitats amb benefici 0</td></tr>
+<tr><td>Q per a un benefici B</td><td>Q = (CF + B) ÷ (P − CVu)</td><td></td></tr>
+<tr><td>Cost de comprar</td><td>CC = Pc · Q</td><td></td></tr>
+<tr><td>Cost de produir</td><td>CP = CF + CVu · Q</td><td></td></tr>
+<tr><td>Llindar de producció</td><td>Q<sub>UP</sub> = CF ÷ (Pc − CVu)</td><td>Per sobre, millor produir</td></tr>
+</table></div>
+<div class="box mem">🧠 <b>Punt mort i llindar de producció són la mateixa fórmula</b>: costos fixos ÷ (preu − cost variable unitari). Al punt mort el preu és el de <i>venda</i>; al llindar de producció és el de <i>compra</i>.</div>
+<div class="box warn">⚠️ <b>Sempre fes la comprovació</b>: substitueix el resultat a IT i CT (o a CC i CP). Si surten iguals, està bé.</div>
+</div>
+</section>
+
+<!-- PROBLEMES -->
+<section class="topic" id="problemes" style="--c:#0f766e;--cs:#ecfdf5">
+<div class="th"><h2>✏️ Problemes amb números</h2><p>Cada clic a «Nou» genera dades noves. Escriu el resultat (fins a 2 decimals) i comprova.</p></div>
+<div class="tb" id="probs"></div>
+</section>
+
+<!-- DESENVOLUPAMENT -->
+<section class="topic" id="desenv" style="--c:#7c3aed;--cs:#f5f3ff">
+<div class="th"><h2>📝 Preguntes de desenvolupament</h2><p>Escriu la teva resposta i després compara-la amb la resposta model</p></div>
+<div class="tb" id="devs"></div>
+</section>
+
+<!-- EXAMEN -->
+<section class="topic" id="examen" style="--c:#b91c1c;--cs:#fef2f2">
+<div class="th"><h2>🎯 Examen final</h2><p>30 preguntes barrejades de tots els temes. Es corregeix al final.</p></div>
+<div class="tb">
+<div class="row"><button class="btn" onclick="startExam()">Començar / nou examen</button></div>
+<div id="exam"></div>
+<div id="examRes"></div>
+</div>
+</section>
+</div>
+<a class="top" href="#inici">↑</a>
+
+<script>
+const T=[
+{id:"t1",part:1,c:"#c2410c",cs:"#fff7ed",t:"1. El procés productiu",s:"Factors → tecnologia → béns",h:`
+<p>Una empresa existeix per <b>transformar</b> coses. Agafa uns recursos, hi aplica un saber fer i en surt un producte que algú vol comprar. Aquesta seqüència és el <b>procés productiu</b>: combinar <b>factors productius</b> i transformar-los mitjançant una <b>tecnologia</b> per obtenir <b>béns i serveis</b>.</p>
+<div class="chain"><span class="chip">Factors productius</span><span class="arr">→</span><span class="chip">Transformació amb tecnologia</span><span class="arr">→</span><span class="chip">Béns i serveis</span></div>
+<h3>Els tres elements</h3>
+<ul>
+<li><b>Factors productius</b>: tot el que l'empresa necessita per produir: matèries primeres i altres materials, els treballadors i el factor capital (màquines…).</li>
+<li><b>Tecnologia</b>: coneixements, instruments i mètodes que decideixen <i>com</i> i <i>en quina quantitat</i> es combinen els factors.</li>
+<li><b>Béns i serveis</b>: el resultat, que satisfà necessitats humanes quan es compren al mercat.</li>
+</ul>
+<div class="box ex">💡 <b>Per entendre-ho:</b> una pizzeria. Farina, forn i pizzer (factors) + la recepta i la manera d'organitzar-se (tecnologia) = pizzes (bé).</div>
+<h3>Tipus de processos productius</h3>
+<div class="tw"><table>
+<tr><th>Criteri</th><th>Tipus</th></tr>
+<tr><td>Utilització del factor humà</td><td><b>Manuals</b> (sobretot treball) · <b>Mecànics</b> (treball + capital) · <b>Automàtics</b> (treball reduït al mínim)</td></tr>
+<tr><td>Extensió temporal</td><td><b>Continus</b> (sense interrupcions) · <b>Intermitents</b> (amb aturades) · <b>Per projectes</b> (equips per a un projecte concret)</td></tr>
+<tr><td>Producció obtinguda</td><td><b>Simple</b> (un sol producte) · <b>Múltiple</b> (més d'un producte)</td></tr>
+<tr><td>Grau d'elaboració</td><td><b>Per tallers</b> (el producte passa per diferents tallers) · <b>En cadena</b> (seqüència lògica) · <b>Posició fixa</b> (el bé no es mou; es mouen treballadors i màquines)</td></tr>
+<tr><td>Destí</td><td><b>Pel mercat</b> (l'empresa decideix què produir) · <b>Per encàrrec</b> (el client decideix què, quant i quan)</td></tr>
+</table></div>
+<div class="box warn">⚠️ <b>Confusió típica:</b> «posició fixa» és de grau d'elaboració, no d'extensió temporal. I «per projectes» és d'extensió temporal.</div>
+<div class="box mem">🧠 Posició fixa = pensa en un vaixell o un edifici: és massa gran per moure'l, així que hi van els treballadors.</div>`,
+q:[
+{t:"mc",q:"En un procés productiu, la tecnologia és…",o:["Els coneixements, instruments i mètodes que determinen com es combinen els factors","Les màquines que fa servir l'empresa","El producte final que surt al mercat","Els treballadors més qualificats"],e:"La tecnologia és el «com»; les màquines són factor capital."},
+{t:"mc",q:"Es construeix un pont: el pont no es mou i hi van els treballadors i les màquines. Quin tipus de procés és?",o:["Posició fixa","En cadena","Per tallers","Continu"],e:"Posició fixa: el bé roman aturat i es desplacen treballadors i màquines."},
+{t:"mc",q:"Quina parella criteri–tipus és INCORRECTA?",o:["Extensió temporal → per encàrrec","Factor humà → automàtic","Producció obtinguda → múltiple","Grau d'elaboració → en cadena"],e:"«Per encàrrec» és segons el destí, no segons l'extensió temporal."},
+{t:"vf",q:"En la producció per encàrrec és l'empresa qui decideix quin bé produir i la seva qualitat.",v:false,c:"En la producció per encàrrec és el client qui decideix quina producció vol, la quantitat i el moment (qui decideix és l'empresa en la producció pel mercat)."},
+{t:"mc",q:"Una refineria que obté gasolina, gasoil i butà del mateix procés fa una producció…",o:["Múltiple","Simple","Intermitent","Manual"],e:"Obté més d'un producte en produir."}
+]},
+{id:"t2",part:1,c:"#b91c1c",cs:"#fef2f2",t:"2. Eficiència",s:"Tècnica i econòmica",h:`
+<p>Ser <b>eficient</b> vol dir no malbaratar: o bé obtens el <b>màxim de producte amb els recursos que tens</b>, o bé arribes a un resultat amb la <b>menor quantitat de recursos</b>.</p>
+<div class="box warn">⚠️ <b>Eficiència ≠ eficàcia.</b> L'eficàcia només mira si aconsegueixes l'objectiu, sense tenir en compte els recursos. L'eficiència mira <i>quant t'ha costat</i> aconseguir-lo.</div>
+<div class="box ex">💡 <b>La Maria</b> treu un 9 estudiant 12 folis. Memoritzant hi dedica 6 hores; entenent, 4 hores. Les dues tècniques són <b>eficaces</b> (treu un 9), però només entendre és <b>eficient</b>: mateix resultat amb 2 hores menys.</div>
+<h3>Eficiència tècnica</h3>
+<p>Compara <b>quantitats físiques</b> (treballadors, màquines, unitats) sense mirar preus. Tres principis:</p>
+<ol>
+<li>És més eficient la tècnica que obté <b>més producte amb els mateixos recursos</b>.</li>
+<li>És més eficient la que fa servir <b>menys recursos per a la mateixa producció</b>.</li>
+<li>Si produeixen el mateix i una usa <b>més d'un factor però menys d'un altre</b>, <b>no es pot dir</b> quina és més eficient tècnicament: totes dues ho són.</li>
+</ol>
+<div class="tw"><table><tr><th>Tècnica</th><th>Treballadors</th><th>Màquines</th><th>Litres</th><th>Ef. tècnica</th></tr>
+<tr><td>A</td><td>3</td><td>4</td><td>1000</td><td class="ok">SÍ</td></tr>
+<tr><td>B</td><td>3</td><td>4</td><td>800</td><td class="ko">NO (principi 1: A fa més amb el mateix)</td></tr>
+<tr><td>C</td><td>4</td><td>4</td><td>1000</td><td class="ko">NO (principi 2: A fa el mateix amb menys)</td></tr>
+<tr><td>D</td><td>5</td><td>3</td><td>1000</td><td class="ok">SÍ (principi 3 respecte d'A)</td></tr></table></div>
+<h3>Eficiència econòmica</h3>
+<p>Ara hi posem <b>preus</b>. Entre les tècniques eficients tècnicament, l'eficient econòmicament és la <b>més barata</b> (o la que produeix més amb els mateixos costos).</p>
+<div class="box ex">💡 Treballador = 10 €, màquina = 5 €. A: 3·10 + 4·5 = <b>50 €</b>. D: 5·10 + 3·5 = 65 €. → <b>A</b> és l'eficient econòmicament.</div>
+<div class="box key">🔑 <b>Mètode d'examen:</b> 1) descarta les que no són eficients tècnicament comparant-les de dues en dues; 2) calcula el cost només de les que queden; 3) la més barata guanya.</div>
+<div class="box ex">💡 <b>Exercici de les taules</b> (treballador 15 €, màquina 10 €, totes fan 1000 taules): A (7,4) i B (4,6) no són eficients perquè C (4,4) en fa servir menys. Queden C = 100 €, D (3,5) = 95 € i E (20,1) = 310 €. La més eficient econòmicament és <b>D</b>.</div>
+<div class="box mem">🧠 <b>Tècnica = quantitats. Econòmica = euros.</b> Primer el filtre tècnic, després la calculadora.</div>`,
+q:[
+{t:"mc",q:"Una empresa compleix l'objectiu de vendes però gastant el doble de recursos del necessari. És…",o:["Eficaç però no eficient","Eficient però no eficaç","Eficient i eficaç","Ni eficient ni eficaç"],e:"Aconsegueix l'objectiu (eficaç) però malbarata recursos (no eficient)."},
+{t:"mc",q:"Tècnica X: 2 treballadors i 5 màquines. Tècnica Y: 4 treballadors i 3 màquines. Totes dues fan 500 unitats. Tècnicament…",o:["Totes dues són eficients (principi 3)","X és més eficient perquè usa menys treballadors","Y és més eficient perquè usa menys màquines","Cap de les dues és eficient"],e:"Una usa més d'un factor i menys de l'altre: no es pot dir que una sigui més eficient tècnicament."},
+{t:"mc",q:"Amb les dades de les taules (treballador 15 €, màquina 10 €), quant costa la tècnica D (3 treballadors, 5 màquines)?",o:["95 €","100 €","80 €","65 €"],e:"3·15 + 5·10 = 45 + 50 = 95 €."},
+{t:"vf",q:"Per calcular l'eficiència econòmica cal tenir en compte també les tècniques que no són eficients tècnicament.",v:false,c:"Les tècniques no eficients tècnicament es descarten primer; l'eficiència econòmica es calcula només entre les eficients tècnicament."},
+{t:"mc",q:"A (3 treb., 4 màq., 1000 l) i C (4 treb., 4 màq., 1000 l). Per quin principi A és més eficient que C?",o:["Principi 2: mateixa producció amb menys recursos","Principi 1: més producció amb els mateixos recursos","Principi 3: més d'un factor i menys d'un altre","Per l'eficiència econòmica"],e:"Mateixos litres i A fa servir un treballador menys."},
+{t:"vf",q:"L'eficiència tècnica té en compte el preu dels factors productius.",v:false,c:"L'eficiència tècnica només compara quantitats físiques; qui té en compte els preus (costos) és l'eficiència econòmica."}
+]},
+{id:"t3",part:1,c:"#7c3aed",cs:"#f5f3ff",t:"3. Productivitat i com es mesura",s:"PL, PK, PG, IPG i TVPG",h:`
+<p><b>Producció</b> és la quantitat total de productes. <b>Productivitat</b> és la producció <b>per factor utilitzat</b>. Pots produir molt i ser poc productiu si fas servir massa recursos.</p>
+<h3>Com s'augmenta i per què importa</h3>
+<div class="chain"><span class="chip">Invertir en capital humà</span><span class="arr">→</span><span class="chip">Millors treballadors</span></div>
+<div class="chain"><span class="chip">Invertir en capital físic</span><span class="arr">→</span><span class="chip">Millors màquines</span></div>
+<div class="chain"><span class="chip">Invertir en R+D+i</span><span class="arr">→</span><span class="chip">Millor tecnologia</span><span class="arr">→</span><span class="chip">Més productivitat</span></div>
+<p>Més productivitat vol dir <b>més producció amb els mateixos recursos</b> (més necessitats satisfetes) o <b>la mateixa producció amb menys recursos</b> (menys temps treballant). Per això els països més productius tenen <b>més qualitat de vida</b>. I a escala personal: <b>més educació → més productivitat → salaris més alts</b>.</p>
+<h3>1. Productivitat d'un factor</h3>
+<span class="f">P<sub>L</sub> = producció ÷ nº treballadors</span> &nbsp; <span class="f">P<sub>K</sub> = producció ÷ nº màquines</span>
+<div class="box ex">💡 Cafeteria: 300 cafès amb 3 treballadors i 2 màquines → 100 cafès/treballador i 150 cafès/màquina.</div>
+<div class="box warn">⚠️ Si et donen hores i dies, el factor és l'<b>hora treballada</b>: 3 treballadors × 8 h × 20 dies = 480 h. 4.000 polseres ÷ 480 = <b>8,33 polseres/hora</b>.</div>
+<h3>2. Productivitat global (PG)</h3>
+<span class="f">PG = valor producció (Q·P) ÷ cost producció (factors·cost)</span>
+<p>Ara tot en <b>euros</b>, així es poden sumar productes i factors diferents.</p>
+<div class="box ex">💡 300 cafès a 1,5 € + 150 donuts a 2 € = 750 €. Cost: 3·100 + 2·150 = 600 €. <b>PG = 750/600 = 1,25</b> → per cada euro gastat, se n'obtenen 1,25 de valor.</div>
+<div class="box warn">⚠️ Valor i cost s'han d'expressar en el <b>mateix període</b> (tot per dia o tot per mes).</div>
+<h3>3. Índex de productivitat global (IPG)</h3>
+<span class="f">IPG = PG₁ ÷ PG₀</span> <span class="small">(any 1 = posterior, any 0 = anterior)</span>
+<p>Si IPG &gt; 1 la productivitat ha <b>augmentat</b>; si &lt; 1, ha <b>disminuït</b>. Ex.: 1,5 / 1,25 = 1,2.</p>
+<h3>4. Taxa de variació (TVPG)</h3>
+<span class="f">TVPG = (IPG − 1)·100</span> &nbsp; <span class="f">TVPG = (PG₁ − PG₀)/PG₀ · 100</span>
+<p>Ex.: (1,2 − 1)·100 = <b>20 %</b>. Amb la productivitat d'un factor es fa igual: (Pr₁ − Pr₀)/Pr₀ · 100.</p>
+<div class="box ex">💡 <b>Carteres i motxilles.</b> Juliol: 15.000 carteres/20 = 750; 21.000 motxilles/30 = 700. Agost (10 treballadors passen a carteres): 24.000/30 = 800; 12.000/20 = 600. Carteres <b>+6,67 %</b>, motxilles <b>−14,28 %</b>.</div>
+<div class="box mem">🧠 Al denominador de la taxa de variació hi va sempre el valor <b>antic</b> (any 0).</div>`,
+q:[
+{t:"mc",q:"Una empresa fa 4.000 polseres al mes amb 3 treballadors, 8 h/dia i 20 dies/mes. Productivitat per hora treballada?",o:["8,33 polseres/hora","1.333 polseres/treballador/hora","200 polseres/hora","50 polseres/hora"],e:"4.000 ÷ (3·8·20 = 480 h) = 8,33."},
+{t:"mc",q:"PG₀ = 1,25 i PG₁ = 1,5. Quina és la TVPG?",o:["20 %","25 %","1,2 %","−16,7 %"],e:"(1,5 − 1,25)/1,25 · 100 = 20 %."},
+{t:"mc",q:"Un IPG de 0,9 vol dir que…",o:["La productivitat global ha baixat un 10 %","La productivitat global ha pujat un 90 %","La productivitat global ha pujat un 10 %","L'empresa té pèrdues"],e:"IPG &lt; 1 → ha baixat. TVPG = (0,9 − 1)·100 = −10 %."},
+{t:"mc",q:"Quina afirmació sobre la productivitat global és FALSA?",o:["Es calcula dividint unitats produïdes entre nombre de treballadors","Compara el valor de la producció amb el cost dels factors","S'expressa en euros de valor per euro de cost","Valor i cost han d'estar en el mateix període"],e:"Unitats ÷ treballadors és la productivitat d'un factor, no la global."},
+{t:"vf",q:"Per calcular la PG de les polseres (4.000 a 5 €; 480 h a 15 €/h; 10.000 m de fil a 0,10 €), el resultat és 2,44.",v:true,c:"",e:"20.000 / (7.200 + 1.000) = 2,44."},
+{t:"vf",q:"Producció i productivitat són el mateix concepte.",v:false,c:"La producció és la quantitat total de productes; la productivitat és la producció per factor utilitzat."},
+{t:"mc",q:"Ordena la cadena correcta segons el material:",o:["Més educació → més productivitat → salaris més alts","Salaris més alts → més educació → més productivitat","Més productivitat → més educació → salaris més alts","Més educació → salaris més alts → més productivitat"],e:"Les persones més formades són més productives i això es tradueix en salaris més alts."}
+]},
+{id:"t4",part:1,c:"#be123c",cs:"#fff1f2",t:"4. Els costos a l'empresa",s:"Fixos, variables, mitjans, marginals, directes i indirectes",h:`
+<p>Produir costa diners perquè fem servir factors productius. Els costos es classifiquen de dues maneres.</p>
+<h3>A. Segons la producció</h3>
+<ul>
+<li><b>Costos fixos (CF)</b>: no depenen de la producció; sempre són els mateixos (lloguer del local, assegurances). Encara que produeixis 0, els pagues.</li>
+<li><b>Costos variables (CV)</b>: varien amb la producció (matèries primeres, treballadors pagats per unitat…).</li>
+<li><b>Cost total</b>: <span class="f">CT = CF + CV</span></li>
+<li><b>Cost mitjà</b>: cost per unitat, <span class="f">CMe = CT ÷ Q</span> (també es pot fer CF mitjà = CF/Q i CV mitjà = CV/Q).</li>
+<li><b>Cost marginal</b>: cost de les últimes unitats, <span class="f">CMg = ΔCT ÷ ΔQ</span></li>
+</ul>
+<div class="box ex">💡 <b>Taula de costos</b> (CF = 1.000 + 200 + 100 = <b>1.500</b>)</div>
+<div class="tw"><table><tr><th>Q</th><th>CF</th><th>CV</th><th>CT</th><th>CMe</th><th>CFMe</th><th>CVMe</th><th>CMg</th></tr>
+<tr><td>0</td><td>1.500</td><td>0</td><td>1.500</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>10</td><td>1.500</td><td>1.000</td><td>2.500</td><td>250</td><td>150</td><td>100</td><td>100</td></tr>
+<tr><td>30</td><td>1.500</td><td>2.500</td><td>4.000</td><td>133,33</td><td>50</td><td>83,33</td><td>75</td></tr>
+<tr><td>50</td><td>1.500</td><td>4.800</td><td>6.300</td><td>126</td><td>30</td><td>96</td><td>115</td></tr>
+<tr><td>100</td><td>1.500</td><td>12.000</td><td>13.500</td><td>135</td><td>15</td><td>120</td><td>144</td></tr></table></div>
+<p>Fixa't que el <b>CF mitjà baixa sempre</b>: el mateix lloguer es reparteix entre més unitats.</p>
+<div class="box warn">⚠️ El cost marginal es calcula amb <b>increments</b>: de 30 a 50 taules, (6.300 − 4.000)/(50 − 30) = 115. No és CT/Q.</div>
+<h3>B. Segons l'assignació al producte</h3>
+<ul>
+<li><b>Costos directes</b>: es poden assignar directament a un producte perquè no intervenen en d'altres (primeres matèries).</li>
+<li><b>Costos indirectes</b>: afecten tot el procés i no es poden assignar a un sol producte (el salari del gerent). Per això l'empresa necessita un mètode per repartir-los.</li>
+</ul>
+<div class="box key">🔑 El sou del gerent és un cost <b>indirecte i generalment fix</b>. Les dues classificacions es poden combinar.</div>
+<h3>Cost variable unitari</h3>
+<span class="f">CVu = CV ÷ Q → CV = CVu · Q</span> &nbsp; per tant <span class="f">CT = CF + CVu·Q</span>`,
+q:[
+{t:"mc",q:"El sou del gerent de l'empresa és…",o:["Un cost indirecte i generalment fix","Un cost directe i generalment fix","Un cost directe i generalment variable","Un cost marginal"],e:"Afecta tot el procés (indirecte) i no depèn de la producció (fix)."},
+{t:"mc",q:"CT = 4.000 € amb 30 unitats i 6.300 € amb 50. Cost marginal?",o:["115 €","126 €","133,33 €","2.300 €"],e:"(6.300 − 4.000)/(50 − 30) = 2.300/20 = 115."},
+{t:"mc",q:"Els costos variables són…",o:["Els que depenen de la quantitat de producte obtingut","Els que varien en funció del temps","Els que són independents del volum de producció","Els que no es poden assignar a un producte"],e:"Pugen si es produeix més."},
+{t:"vf",q:"Si una empresa no produeix res, el seu cost total és zero.",v:false,c:"Si no produeix, el cost total és igual als costos fixos (per exemple, el lloguer s'ha de pagar igualment)."},
+{t:"mc",q:"CF = 1.500. Quin és el cost fix mitjà si es produeixen 100 unitats?",o:["15 €","150 €","135 €","1.500 €"],e:"1.500 / 100 = 15."},
+{t:"vf",q:"Les primeres matèries d'un producte concret són un cost directe.",v:true,c:"",e:"Es poden assignar directament a aquell producte."}
+]},
+{id:"t5",part:1,c:"#0f766e",cs:"#f0fdfa",t:"5. Benefici i punt mort",s:"IT, CT i llindar de rendibilitat",h:`
+<p>El <b>benefici</b> és el que queda quan ho has venut tot i has pagat el que t'ha costat produir:</p>
+<span class="f">B = IT − CT</span> &nbsp; <span class="f">IT = P · Q</span> &nbsp; <span class="f">CT = CF + CV</span>
+<div class="chain"><span class="chip">IT &gt; CT</span><span class="arr">→</span><span class="chip">Beneficis</span></div>
+<div class="chain"><span class="chip">IT &lt; CT</span><span class="arr">→</span><span class="chip">Pèrdues (benefici negatiu)</span></div>
+<div class="box ex">💡 <b>Anna i Joan</b>: 300 armaris a 30 € → IT = 9.000. CF = 500 + 100 = 600. CV = (5 fusta + 10 fuster)·300 = 4.500. CT = 5.100. <b>B = 3.900 €</b>.</div>
+<h3>El punt mort (llindar de rendibilitat)</h3>
+<p>És el <b>nombre d'unitats</b> que cal vendre per recuperar <b>tots</b> els costos, fixos i variables. Allà el benefici és 0 perquè IT = CT.</p>
+<p>D'on surt la fórmula: P·Q = CF + CVu·Q → Q·(P − CVu) = CF →</p>
+<span class="f">Q* = CF ÷ (P − CVu)</span>
+<div class="box mem">🧠 <b>Per entendre-la:</b> cada unitat que vens deixa (P − CVu) «de marge» per pagar els costos fixos. Quantes unitats necessites per tapar tots els CF? CF ÷ marge.</div>
+<div class="tw"><table><tr><th>Si…</th><th>Llavors</th><th>Resultat</th></tr>
+<tr><td>Q = Q*</td><td>IT = CT</td><td>Benefici 0</td></tr>
+<tr><td>Q &lt; Q*</td><td>IT &lt; CT</td><td class="ko">Pèrdues</td></tr>
+<tr><td>Q &gt; Q*</td><td>IT &gt; CT</td><td class="ok">Beneficis</td></tr></table></div>
+<svg class="svgc" viewBox="0 0 400 230" font-size="11" font-family="system-ui">
+<line x1="40" y1="200" x2="390" y2="200" stroke="#111"/><line x1="40" y1="200" x2="40" y2="10" stroke="#111"/>
+<line x1="40" y1="140" x2="380" y2="140" stroke="#9ca3af" stroke-dasharray="4"/><text x="300" y="134" fill="#6b7280">Costos fixos</text>
+<line x1="40" y1="140" x2="380" y2="50" stroke="#be123c" stroke-width="2.5"/><text x="300" y="58" fill="#be123c">CT = CF + CVu·Q</text>
+<line x1="40" y1="200" x2="380" y2="20" stroke="#0f766e" stroke-width="2.5"/><text x="250" y="40" fill="#0f766e">IT = P·Q</text>
+<circle cx="210" cy="110" r="5" fill="#111"/><line x1="210" y1="110" x2="210" y2="200" stroke="#111" stroke-dasharray="3"/>
+<text x="200" y="215">Q*</text><text x="80" y="190" fill="#b91c1c">pèrdues</text><text x="290" y="190" fill="#15803d">beneficis</text>
+<text x="2" y="20">€</text><text x="360" y="215">Q</text></svg>
+<div class="box ex">💡 <b>Hamburgueseria</b>: CF = 20.000, P = 5, CVu = 3 → Q* = 20.000/2 = <b>10.000 hamburgueses</b>. Comprovació: IT = 50.000 i CT = 20.000 + 30.000 = 50.000 ✔</div>
+<h3>Quantitat per guanyar un benefici concret</h3>
+<span class="f">Q = (CF + B) ÷ (P − CVu)</span>
+<p>Ara no només vols tapar els costos fixos, sinó també «tapar» el benefici que vols. Per guanyar 30.000: (20.000 + 30.000)/2 = <b>25.000</b>.</p>
+<h3>Quan falten dades: planteja les 4 equacions</h3>
+<p><span class="f">B = IT − CT</span> <span class="f">IT = P·Q</span> <span class="f">CT = CF + CV</span> <span class="f">CV = CVu·Q</span><br>Cada equació té 3 variables: on en coneguis 2, resols la tercera i vas encadenant.</p>
+<div class="box ex">💡 <b>Polseres</b>: B = 900 venent 400; CF = 300; CV = 800. → CT = 1.100; CVu = 800/400 = 2; IT = 900 + 1.100 = 2.000; P = 2.000/400 = 5; <b>Q* = 300/(5 − 2) = 100</b>.</div>
+<div class="box warn">⚠️ <b>Trampa típica:</b> la Q de l'enunciat (les unitats que s'han venut) <b>no és</b> el punt mort Q*. Primer la uses per trobar P o CVu; després calcules Q*.</div>
+<div class="box warn">⚠️ Classifica bé els costos: «despeses de personal 3.000 €/mes» és <b>fix</b>; «13 € per armari» és <b>variable</b>. Armaris: CF = 2.000 + 3.000 + 600 + 400 = 6.000; CVu = 13 + 2 = 15; P = 30 → Q* = 6.000/15 = <b>400</b>. Si ven 600: 18.000 − 15.000 = <b>3.000 €</b> de benefici.</div>`,
+q:[
+{t:"mc",q:"CF = 20.000 €, P = 5 €, CVu = 3 €. Punt mort?",o:["10.000 unitats","4.000 unitats","6.667 unitats","2.500 unitats"],e:"20.000 / (5 − 3) = 10.000."},
+{t:"mc",q:"Amb aquestes mateixes dades, quantes unitats calen per guanyar 30.000 €?",o:["25.000","15.000","10.000","50.000"],e:"(20.000 + 30.000)/2 = 25.000."},
+{t:"mc",q:"IT = 1.000, CF = 500 i CV = 700. El benefici és…",o:["−200 €","200 €","800 €","1.200 €"],e:"1.000 − (500 + 700) = −200 → pèrdues."},
+{t:"mc",q:"Si el volum de vendes està per sobre del llindar de rendibilitat…",o:["Els costos totals són inferiors als ingressos totals","El cost variable unitari és més gran que el preu","L'empresa té pèrdues","El benefici és zero"],e:"Q &gt; Q* → IT &gt; CT → beneficis."},
+{t:"mc",q:"Una empresa va guanyar 900 € venent 400 polseres, amb CF = 300 € i CV = 800 €. Quin és el preu de venda?",o:["5 €","2 €","2,75 €","3 €"],e:"CT = 1.100; IT = 900 + 1.100 = 2.000; P = 2.000/400 = 5."},
+{t:"vf",q:"Al punt mort l'empresa ja recupera els costos variables però encara no els fixos.",v:false,c:"Al punt mort l'empresa recupera tots els costos, fixos i variables: IT = CT i el benefici és 0."},
+{t:"vf",q:"Si els costos totals són inferiors als ingressos totals, l'empresa obté beneficis.",v:true,c:"",e:"IT &gt; CT → B &gt; 0."}
+]},
+{id:"t6",part:1,c:"#1d4ed8",cs:"#eff6ff",t:"6. Comprar o produir",s:"Llindar de producció",h:`
+<p>De vegades una peça es pot <b>fabricar</b> o <b>comprar feta</b> a una altra empresa. Es tria l'opció <b>més barata</b>.</p>
+<span class="f">CC = Pc · Q</span> <span class="small">(cost de comprar)</span> &nbsp; <span class="f">CP = CF + CVu · Q</span> <span class="small">(cost de produir)</span>
+<ul><li>CC &lt; CP → <b>comprar</b></li><li>CC &gt; CP → <b>produir</b></li><li>CC = CP → <b>indiferent</b></li></ul>
+<h3>Llindar de producció</h3>
+<p>Igualant CC = CP: Pc·Q = CF + CVu·Q →</p>
+<span class="f">Q<sub>UP</sub> = CF ÷ (Pc − CVu)</span>
+<p>És el nombre d'unitats on és <b>indiferent</b>. <b>Per sota</b> convé <b>comprar</b>; <b>per sobre</b> convé <b>produir</b>.</p>
+<div class="box mem">🧠 <b>Per què?</b> Produir té un cost fix d'entrada (el forn, la màquina). Amb poques unitats no l'amortitzes i surt més car; amb moltes, cada unitat és més barata (CVu &lt; Pc) i compensa. <b>Poques → compra. Moltes → produeix.</b></div>
+<svg class="svgc" viewBox="0 0 400 220" font-size="11" font-family="system-ui">
+<line x1="40" y1="190" x2="390" y2="190" stroke="#111"/><line x1="40" y1="190" x2="40" y2="10" stroke="#111"/>
+<line x1="40" y1="130" x2="380" y2="70" stroke="#1d4ed8" stroke-width="2.5"/><text x="290" y="68" fill="#1d4ed8">CP = CF + CVu·Q</text>
+<line x1="40" y1="190" x2="380" y2="20" stroke="#c2410c" stroke-width="2.5"/><text x="250" y="30" fill="#c2410c">CC = Pc·Q</text>
+<circle cx="200" cy="102" r="5" fill="#111"/><line x1="200" y1="102" x2="200" y2="190" stroke="#111" stroke-dasharray="3"/>
+<text x="190" y="205">Q<tspan font-size="8">UP</tspan></text><text x="70" y="180">millor comprar</text><text x="270" y="180">millor produir</text></svg>
+<div class="box ex">💡 <b>JUGUETÓN</b>: Pc = 6,50; CF = 50.000; CVu = 1,50. Q<sub>UP</sub> = 50.000/5 = <b>10.000 peces</b>. Si en necessita 8.000: CC = 52.000 i CP = 62.000 → <b>comprar</b>.</div>
+<div class="box ex">💡 <b>Pastisseria</b>: Pc = 6, forn = 400, CVu = 4. Per a 150 pastissos: CC = 900, CP = 1.000 → comprar. Q<sub>UP</sub> = 400/2 = <b>200</b> (CC = CP = 1.200).</div>
+<div class="box ex">💡 <b>Samarretes de bàsquet</b>: Pc = 15, planxa = 50, CVu = 10. Per a 20: CC = 300, CP = 250 → <b>produir</b>. Q<sub>UP</sub> = 50/5 = 10.</div>
+<div class="box warn">⚠️ No confonguis <b>Pc</b> (preu de compra a un proveïdor) amb <b>P</b> (preu de venda del punt mort).</div>`,
+q:[
+{t:"mc",q:"Pc = 4 €, CF = 300 €, CVu = 2 €. Llindar de producció?",o:["150 unitats","75 unitats","50 unitats","100 unitats"],e:"300 / (4 − 2) = 150."},
+{t:"mc",q:"Amb les mateixes dades, si es necessiten 100 polseres, què convé?",o:["Comprar (400 € &lt; 500 €)","Produir (500 € &lt; 600 €)","És indiferent","Produir perquè el CVu és més baix"],e:"CC = 400; CP = 300 + 200 = 500. 100 &lt; 150 → comprar."},
+{t:"mc",q:"Per sobre del llindar de producció…",o:["CC &gt; CP i convé produir","CC &lt; CP i convé comprar","CC = CP","L'empresa té pèrdues"],e:"Amb moltes unitats s'amortitza el cost fix i produir surt més barat."},
+{t:"vf",q:"JUGUETÓN (Pc 6,50; CF 50.000; CVu 1,50) amb 8.000 unitats ha de fabricar la peça.",v:false,c:"Ha d'importar-la (comprar): CC = 52.000 € &lt; CP = 62.000 €, perquè 8.000 està per sota del llindar de 10.000."},
+{t:"mc",q:"Samarretes: compra a 15 €; produir costa 10 € cada una més una planxa de 50 €. Per a 20 samarretes…",o:["Produir: 250 € contra 300 €","Comprar: 300 € contra 250 €","Indiferent: totes dues 300 €","Comprar perquè no hi ha costos fixos"],e:"CP = 50 + 200 = 250; CC = 300."}
+]},
+{id:"t7",part:2,c:"#a16207",cs:"#fefce8",t:"7. Els RRHH i el reclutament",s:"Funcions, pla de RRHH, reclutament i selecció",h:`
+<p>Les persones són el recurs que fa funcionar tota l'empresa. El <b>departament de recursos humans</b> s’encarrega de tenir les persones adequades, ben formades, motivades i en bones condicions.</p>
+<h3>Funcions del departament</h3>
+<ul>
+<li><b>Organització i planificació del personal</b>: descripció dels llocs de treball i planificació de noves necessitats.</li>
+<li><b>Reclutament i selecció</b>: atreure candidats i triar els més adequats amb proves.</li>
+<li><b>Plans d'acollida</b>: integrar les persones noves i informar-les dels objectius i valors de l'empresa.</li>
+<li><b>Formació</b>: adaptar les competències als canvis de l'entorn i del lloc.</li>
+<li><b>Avaluació i control</b>: comparar el rendiment del treballador amb l'exigit.</li>
+<li><b>Administració del personal</b>: tràmits i processos administratius.</li>
+<li><b>Clima i satisfacció laboral</b>: avaluar-ho i corregir el que es pugui millorar.</li>
+<li><b>Plans de carrera i promoció</b>: com progressar dins l'empresa.</li>
+<li><b>Relacions laborals</b>: comunicació amb els treballadors via representants sindicals.</li>
+<li><b>Prevenció de riscos laborals</b>: protegir la salut física i mental.</li>
+</ul>
+<h3>El pla de recursos humans</h3>
+<p>Parteix de la <b>previsió de necessitats de personal</b> i defineix les polítiques: reclutament i selecció, externalització de funcions, salarial i de promoció, formació, contractació, prevenció de riscos laborals i relacions laborals. L'objectiu: treure el millor de cada treballador i que sigui un <b>avantatge davant la competència</b>.</p>
+<h3>Reclutament vs. selecció</h3>
+<div class="chain"><span class="chip">Reclutament: atreure candidats</span><span class="arr">→</span><span class="chip">Selecció: tria final amb proves</span></div>
+<ul>
+<li><b>Reclutament endogen (intern)</b>: personal de la mateixa plantilla, per <b>promoció interna</b>.</li>
+<li><b>Reclutament exogen (extern)</b>: serveis públics d'ocupació, ETT, agències, xarxes socials i portals d'ocupació.</li>
+</ul>
+<h3>Fases de la selecció</h3>
+<ol>
+<li><b>Preselecció</b>: filtrar amb carta de presentació, currículum, videocurrículum i qüestionaris automàtics.</li>
+<li><b>Proves de selecció</b>: tests de personalitat, psicotècnics, de cultura general i professionals.</li>
+<li><b>Entrevistes personals / videoentrevistes</b>: contacte directe per avaluar capacitats i idoneïtat.</li>
+<li><b>Dinàmiques de grup</b>: avaluar lideratge i resolució de problemes (inclou <b>ludificació</b>).</li>
+</ol>
+<div class="box warn">⚠️ <b>Reclutar no és seleccionar.</b> Reclutar és aconseguir que es presenti gent; seleccionar és triar-ne un.</div>
+<div class="box mem">🧠 <b>Endogen = de dins</b> (endo- com «endins»). <b>Exogen = de fora</b> (exo- com «exterior»).</div>`,
+q:[
+{t:"mc",q:"Una empresa cobreix una vacant ascendint un treballador seu. És un reclutament…",o:["Endogen (intern)","Exogen (extern)","Per ETT","Per preselecció"],e:"Promoció interna dins la plantilla."},
+{t:"mc",q:"Quina NO és una via de reclutament exogen segons el material?",o:["La promoció interna","Les ETT","Els portals d'ocupació","Les xarxes socials"],e:"La promoció interna és reclutament endogen."},
+{t:"mc",q:"La funció de RRHH que integra les persones noves i les informa dels valors de l'empresa és…",o:["Els plans d'acollida","L'avaluació i control","L'administració del personal","Els plans de carrera"],e:"Plans d'acollida."},
+{t:"vf",q:"El reclutament és la tria final del candidat mitjançant proves específiques.",v:false,c:"La tria final amb proves és la selecció; el reclutament és trobar i atreure candidats adequats."},
+{t:"mc",q:"Les dinàmiques de grup serveixen sobretot per avaluar…",o:["El lideratge i la resolució de problemes","La cultura general","Els coneixements d'idiomes","El salari que demana el candidat"],e:"Inclouen també la ludificació."},
+{t:"mc",q:"En quina fase es fa servir el videocurrículum?",o:["Preselecció","Proves psicotècniques","Dinàmiques de grup","Pla d'acollida"],e:"És una eina de filtratge inicial."}
+]},
+{id:"t8",part:2,c:"#0369a1",cs:"#f0f9ff",t:"8. Contractació i relacions laborals",s:"Legislació, treball, convenis, contracte, salari",h:`
+<h3>La legislació laboral (5 peces)</h3>
+<ol>
+<li><b>Estatut dels treballadors</b>: norma fonamental amb les llibertats, drets i obligacions de treballadors i empreses.</li>
+<li><b>Convenis col·lectius</b>: acords entre representants dels treballadors i de les empreses d'un sector, fruit de la negociació col·lectiva.</li>
+<li><b>Contracte de treball</b>: acord entre treballador i empresa amb els detalls de la relació, respectant els mínims dels convenis.</li>
+<li><b>Llei de llibertat sindical</b>: regula la representació col·lectiva a través dels sindicats.</li>
+<li><b>Normes laborals de la UE</b>: condicions mínimes, equiparació i lliure circulació de mà d'obra.</li>
+</ol>
+<div class="box mem">🧠 Piràmide: l'<b>Estatut</b> posa el terra, el <b>conveni</b> millora per sector i el <b>contracte</b> concreta per a cada persona, sense baixar dels mínims de dalt.</div>
+<h3>Què és el treball (4 característiques)</h3>
+<ul>
+<li><b>Voluntarietat</b>: la persona decideix si treballa.</li>
+<li><b>Per compte d'altri</b>: treballa per a una altra persona (l'empresa), que es beneficia del fruit del treball.</li>
+<li><b>Remuneració</b>: a canvi d'un salari.</li>
+<li><b>Subordinació</b>: està subjecte a les decisions de l'empresari, que dirigeix l'activitat.</li>
+</ul>
+<h3>Negociació col·lectiva, relacions laborals i conveni</h3>
+<div class="chain"><span class="chip">Negociació col·lectiva</span><span class="arr">→</span><span class="chip">Conveni col·lectiu</span></div>
+<p>Les <b>relacions laborals</b> vinculen l'empresa amb els treballadors a través dels seus representants. El <b>conveni col·lectiu</b> és la norma que neix de l'acord entre l'empresa (o un sector) i els treballadors, i és el resultat de la negociació col·lectiva.</p>
+<h3>El contracte de treball: què ha d'incloure</h3>
+<ul>
+<li>Contingut de la relació (tipus de treball), <b>durada</b> (indefinit o temporal), remuneració, temps de treball (jornada, descansos, vacances, hores extres).</li>
+<li><b>Període de prova</b>: voluntari i per escrit. Màxim <b>6 mesos</b> per a tècnics titulats; <b>2 mesos</b> per a la resta, excepte en empreses de menys de 25 treballadors (màxim <b>3 mesos</b>).</li>
+<li><b>Forma</b>: oral o escrita; ha de ser per escrit si supera les <b>4 setmanes</b>.</li>
+</ul>
+<h3>Salari i nòmina</h3>
+<p>El <b>salari</b> inclou percepcions en diners o en espècie (espècie: <b>màxim 30 %</b>). La <b>nòmina</b> desglossa:</p>
+<div class="chain"><span class="chip">Meritacions (salari brut)</span><span class="arr">−</span><span class="chip">Deduccions (IRPF, Seguretat Social)</span><span class="arr">=</span><span class="chip">Líquid a percebre</span></div>
+<h3>Tipus de contractes</h3>
+<div class="tw"><table><tr><th>Contracte</th><th>Durada</th><th>Claus</th></tr>
+<tr><td><b>Indefinit</b> (contracte fix)</td><td>Sense data d'acabament</td><td><b>Ordinari</b>: jornada completa (40 h) o parcial (menys de 40 h, mínim 10). <b>Fix discontinu</b>: intermitents, sobretot treballs estacionals. Més de 18 mesos amb una altra modalitat → passa a indefinit.</td></tr>
+<tr><td><b>Temporal</b></td><td>Data d'acabament; cal justificar la causa</td><td><b>Circumstàncies de la producció</b>: causes previsibles o imprevisibles de curta durada. <b>Substitució d'una persona</b>: baixes, reduccions de jornada…; la substituta pot entrar 15 dies abans. No hores extres (excepte força major).</td></tr>
+<tr><td><b>Formació en alternança</b></td><td>Mín. 3 mesos, màx. 2 anys</td><td>Ensenyar a treballar a estudiants. Hores: ≤65 % el 1r any i ≤85 % el 2n. Sense hores extres. Retribució ≥ SMI proporcional. Sense indemnització en acabar.</td></tr>
+<tr><td><b>Formatiu per a la pràctica professional</b></td><td>Mín. 6 mesos, màx. 1 any</td><td>Per a qui té títol universitari, de cicles, màster o certificat professional. Retribució del conveni, mai inferior a l'SMI. Període de prova màx. 1 mes. Sense hores extres. En acabar, certificat de l'experiència.</td></tr></table></div>
+<div class="box warn">⚠️ <b>No confonguis els dos formatius</b>: <b>alternança</b> = estàs estudiant (3 mesos–2 anys); <b>pràctica professional</b> = ja tens el títol (6 mesos–1 any).</div>
+<div class="box warn">⚠️ Les durades màximes del contracte per circumstàncies de la producció (6 mesos / 90 dies) al material poden aparèixer en ordre confús; si et surt a l'examen, confirma-ho amb els apunts de classe.</div>`,
+q:[
+{t:"mc",q:"Quina norma neix de la negociació col·lectiva entre empreses i representants dels treballadors?",o:["El conveni col·lectiu","L'Estatut dels treballadors","La Llei de llibertat sindical","El contracte de treball"],e:"El conveni és el resultat de la negociació col·lectiva."},
+{t:"mc",q:"Quina característica del treball vol dir que l'empresari dirigeix l'activitat?",o:["Subordinació","Per compte d'altri","Voluntarietat","Remuneració"],e:"Subordinació."},
+{t:"mc",q:"Període de prova màxim per a un treballador no titulat en una empresa de 15 treballadors:",o:["3 mesos","2 mesos","6 mesos","1 mes"],e:"Regla general 2 mesos, però en empreses de menys de 25 treballadors pot arribar a 3."},
+{t:"mc",q:"Una estudiant de cicle que combina feina i estudis amb un contracte d'1 any. Quin contracte és?",o:["Formació en alternança","Formatiu per a la pràctica professional","Fix discontinu","Substitució"],e:"Compatibilitza treball i estudis: alternança (3 mesos–2 anys)."},
+{t:"vf",q:"El salari en espècie pot arribar fins al 50 % del salari.",v:false,c:"El salari en espècie pot ser com a màxim el 30 %."},
+{t:"mc",q:"A la nòmina, el líquid a percebre és…",o:["Les meritacions menys les deduccions","Les meritacions més les deduccions","El salari brut","L'IRPF més la Seguretat Social"],e:"Brut − (IRPF + SS) = líquid."},
+{t:"vf",q:"Un treballador de temporada en un hotel que treballa cada estiu té un contracte fix discontinu.",v:true,c:"",e:"Fix discontinu: intermitent, enfocat a treballs estacionals."},
+{t:"mc",q:"Quina afirmació sobre el contracte de formació en alternança és FALSA?",o:["Es poden fer hores extres","El 1r any les hores no poden superar el 65 % de la jornada","La retribució no pot ser inferior a l'SMI en proporció al temps treballat","No s'indemnitza en acabar"],e:"No es permeten hores extres."}
+]},
+{id:"t9",part:2,c:"#4d7c0f",cs:"#f7fee7",t:"9. Formació, competències i motivació",s:"Tipus de formació, competències i què motiva",h:`
+<h3>Tipus de formació</h3>
+<ol>
+<li><b>Acollida</b>: integrar els treballadors nous a l'estructura i al lloc.</li>
+<li><b>Inicial</b>: preparar el treballador que s'acaba d'incorporar en els coneixements concrets del lloc.</li>
+<li><b>Promocional</b>: preparar-lo per al <b>nou càrrec</b> que exercirà.</li>
+<li><b>Contínua</b>: reciclar i actualitzar coneixements segons els canvis tecnològics.</li>
+</ol>
+<ul><li><b>Formació interna</b>: l'organitza la mateixa empresa.</li><li><b>Formació externa</b>: l'organitzen empreses externes contractades.</li></ul>
+<div class="box key">🔑 La formació <b>no és una despesa</b>, és una <b>inversió en capital humà</b> per millorar la productivitat. (Enllaça amb el tema 3: invertir en capital humà → més productivitat.)</div>
+<h3>Competències que demana el mercat</h3>
+<ul>
+<li><b>Tecnològiques</b>: programar, ciberseguretat, IA…</li>
+<li><b>De comunicació</b>: verbal i no verbal, redacció, síntesi.</li>
+<li><b>De lideratge</b>: liderar equips, negociar, resoldre conflictes, decidir.</li>
+<li><b>Aprenentatge continu</b>: adaptar-se als canvis i aprendre.</li>
+<li><b>Analítiques</b>: buscar i analitzar informació, pensament crític.</li>
+<li><b>Col·laboratives</b>: treballar en equip, habilitats socials.</li>
+<li><b>Digitals</b>: xarxes socials, aplicacions en núvol.</li>
+</ul>
+<h3>La motivació laboral</h3>
+<p>És el conjunt d'estímuls que impulsen els treballadors a tenir un comportament per aconseguir un benefici individual, a més d'un benefici per a l'empresa. Factors:</p>
+<div class="chain"><span class="chip">Remuneració</span><span class="chip">Expectatives de futur</span><span class="chip">Col·laboració</span><span class="chip">Clima laboral</span><span class="chip">Reconeixement</span><span class="chip">Flexibilitat</span></div>
+<div class="box ex">💡 La infografia del material contrasta el que fan moltes empreses (futbolí, fruita, pizzes, ioga) amb el que la gent vol de veritat: bons líders, reconeixement, ambient positiu, càrrega de treball raonable, oportunitats de créixer, comunicació oberta, equitat i temps de descans.</div>
+<div class="box warn">⚠️ <b>Inicial vs. promocional</b>: inicial = acabes d'entrar; promocional = et pugen de càrrec.</div>`,
+q:[
+{t:"mc",q:"Un treballador que ascendeix a cap d'equip rep un curs per al nou lloc. És formació…",o:["Promocional","Inicial","D'acollida","Contínua"],e:"Prepara per al nou càrrec."},
+{t:"mc",q:"Segons el material, la formació s'ha de veure com…",o:["Una inversió en capital humà","Una despesa necessària","Un cost indirecte","Un benefici fiscal"],e:"«No és una despesa, és una inversió»."},
+{t:"mc",q:"Saber treballar en equip i acceptar rols és una competència…",o:["Col·laborativa","Analítica","Tecnològica","Digital"],e:"Col·laboratives."},
+{t:"vf",q:"La formació externa l'organitza la pròpia empresa amb els seus treballadors.",v:false,c:"La formació externa l'organitzen empreses externes contractades; la que organitza la pròpia empresa és la interna."},
+{t:"mc",q:"Quin d'aquests NO apareix com a factor de motivació laboral al material?",o:["La mida de l'empresa","El reconeixement de la feina feta","El clima laboral","La flexibilitat laboral"],e:"Els sis factors: remuneració, expectatives, col·laboració, clima, reconeixement i flexibilitat."},
+{t:"mc",q:"Reciclar i actualitzar coneixements per canvis tecnològics és formació…",o:["Contínua","Inicial","Promocional","D'acollida"],e:"Contínua."}
+]},
+{id:"t10",part:2,c:"#111827",cs:"#f3f4f6",t:"10. Igualtat i inclusió",s:"Pla d'igualtat, auditoria retributiva, CV cec",h:`
+<p>Les polítiques d'igualtat volen <b>garantir la igualtat de tracte i d'oportunitats</b> en l'accés a l'ocupació, la formació, la promoció i les condicions de treball, i <b>lluitar contra les desigualtats</b>.</p>
+<h3>Mostres de desigualtat</h3>
+<ul><li>Discriminació salarial i per pensions de viduïtat.</li><li>Més desocupació entre les dones i poca presència en llocs de responsabilitat.</li><li>Problemes de conciliació entre vida personal, laboral i familiar.</li><li>Discriminació de col·lectius sensibles: persones migrants, amb discapacitat, joves, grans…</li></ul>
+<h3>Igualtat salarial: dues eines</h3>
+<div class="tw"><table><tr><th>Pla d'igualtat</th><th>Auditoria retributiva</th></tr>
+<tr><td>Conjunt de mesures per integrar la igualtat en tots els àmbits de la gestió i avançar cap a la igualtat efectiva.</td><td>Comprovar que el sistema retributiu compleix la igualtat entre dones i homes. És <b>externa</b>.</td></tr></table></div>
+<h3>Plans d'igualtat (Reial decret 901/2020)</h3>
+<ul>
+<li><b>Obligatori</b> per a empreses de <b>50 treballadors o més</b> (recomanable per a totes).</li>
+<li>Els treballadors hi <b>participen</b> a través dels representants sindicals, delegats o comitè.</li>
+<li>Durada màxima: <b>4 anys</b>.</li>
+</ul>
+<p><b>Continguts del pla</b>: 1) diagnosi i comissió d'igualtat; 2) selecció i contractació; 3) classificació i promoció; 4) retribucions i auditoria retributiva; 5) formació; 6) conciliació i corresponsabilitat; 7) comunicació no sexista i prevenció de l'assetjament; 8) seguiment i avaluació.</p>
+<div class="box ex">💡 <b>CV cec</b>: currículum sense dades que puguin provocar discriminació (com nom, foto o sexe), perquè es valori només la preparació.</div>
+<div class="box mem">🧠 <b>50 – 4 – 901</b>: 50 treballadors, 4 anys, RD 901/2020.</div>`,
+q:[
+{t:"mc",q:"A partir de quants treballadors és obligatori el pla d'igualtat?",o:["50 o més","25 o més","100 o més","250 o més"],e:"Empreses de 50 treballadors o més."},
+{t:"mc",q:"Durada màxima d'un pla d'igualtat:",o:["4 anys","2 anys","6 anys","Indefinida"],e:"Com a màxim quatre anys."},
+{t:"mc",q:"L'eina externa que comprova si el sistema retributiu respecta la igualtat és…",o:["L'auditoria retributiva","El pla d'igualtat","La comissió d'igualtat","El conveni col·lectiu"],e:"Auditoria retributiva, externa."},
+{t:"vf",q:"Els treballadors no participen en el disseny del pla d'igualtat; el fa només la direcció.",v:false,c:"Els treballadors participen en el disseny del pla a través dels representants sindicals, delegats de personal o membres del comitè."},
+{t:"mc",q:"Quin d'aquests NO és un dels continguts del pla d'igualtat?",o:["Càlcul del punt mort","Conciliació i corresponsabilitat","Prevenció de l'assetjament","Diagnosi i comissió d'igualtat"],e:"El punt mort és de la funció de producció."}
+]}
+];
+
+const DEV=[
+{q:"Explica la diferència entre eficiència tècnica i eficiència econòmica, i per què primer s'analitza la tècnica.",a:"<ul><li>Tècnica: quantitats físiques; no malbaratar recursos (3 principis).</li><li>Econòmica: costos en euros; la tècnica més barata.</li><li>Primer es descarten les no eficients tècnicament: si una gasta més recursos per fer el mateix, mai pot ser la millor.</li><li>Exemple: vaques (A 50 € vs D 65 €) o taules (D 95 €).</li></ul>"},
+{q:"Què és el punt mort? Dedueix la fórmula i explica què passa per sota i per sobre.",a:"<ul><li>Unitats on IT = CT i B = 0; es recuperen costos fixos i variables.</li><li>P·Q = CF + CVu·Q → Q* = CF/(P − CVu).</li><li>Q &lt; Q*: pèrdues; Q &gt; Q*: beneficis.</li><li>(P − CVu) és el marge de cada unitat per pagar els fixos.</li></ul>"},
+{q:"Per què una empresa pot preferir comprar una peça quan en necessita poques i fabricar-la quan en necessita moltes?",a:"<ul><li>Produir té costos fixos (màquina, forn) que cal amortitzar.</li><li>Amb poques unitats, CF pesa molt → CP &gt; CC → comprar.</li><li>Amb moltes, el CVu més baix que Pc compensa → CP &lt; CC → produir.</li><li>Límit: llindar de producció Q<sub>UP</sub> = CF/(Pc − CVu).</li></ul>"},
+{q:"Per què la productivitat és important per a un país i per a les persones?",a:"<ul><li>Més producció amb els mateixos recursos o la mateixa amb menys.</li><li>Més necessitats satisfetes i menys temps treballant → qualitat de vida.</li><li>S'augmenta invertint en capital humà, físic i R+D+i.</li><li>Persones: més educació → més productivitat → salaris més alts.</li></ul>"},
+{q:"Diferencia reclutament i selecció, i descriu les fases de la selecció.",a:"<ul><li>Reclutament: atreure candidats; endogen (promoció interna) o exogen (serveis públics, ETT, agències, xarxes, portals).</li><li>Selecció: tria final amb proves.</li><li>Fases: preselecció (CV, carta, videocurrículum, qüestionaris) → proves (personalitat, psicotècnics, cultura general, professionals) → entrevistes → dinàmiques de grup (lideratge, resolució de problemes, ludificació).</li></ul>"},
+{q:"Compara el contracte de formació en alternança i el formatiu per a la pràctica professional.",a:"<ul><li>Alternança: per a qui estudia; 3 mesos–2 anys; hores ≤65 % i ≤85 %; sense hores extres; ≥ SMI proporcional; sense indemnització.</li><li>Pràctica professional: per a qui ja té títol; 6 mesos–1 any; retribució del conveni, ≥ SMI; prova màx. 1 mes; sense hores extres; certificat d'experiència.</li></ul>"},
+{q:"Què és un pla d'igualtat, a qui obliga i què ha de contenir?",a:"<ul><li>Conjunt de mesures per integrar la igualtat en tota la gestió (RD 901/2020).</li><li>Obligatori a partir de 50 treballadors; participen els representants; màx. 4 anys.</li><li>Continguts: diagnosi, selecció, promoció, retribucions i auditoria, formació, conciliació, comunicació no sexista i assetjament, seguiment.</li><li>Diferent de l'auditoria retributiva (externa, comprova el sistema salarial).</li></ul>"}
+];
+
+/* ---------- render ---------- */
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+T.forEach(t=>{
+  const a=`<a href="#${t.id}" style="background:${t.c}">${t.t}</a>`;
+  $(t.part==1?"#nav1":"#nav2").insertAdjacentHTML("beforeend",a);
+  $("#topics").insertAdjacentHTML("beforeend",`<section class="topic" id="${t.id}" style="--c:${t.c};--cs:${t.cs}">
+  <div class="th"><h2>${t.t}</h2><p>${t.s}</p></div><div class="tb">${t.h}
+  <div class="quiz"><h4>✅ Test ràpid</h4><div id="qz-${t.id}"></div><div class="score" id="sc-${t.id}"></div>
+  <button class="btn alt" onclick="renderQuiz('${t.id}')">Repetir</button></div></div></section>`);
+  renderQuiz(t.id);
+});
+function qHTML(q,key,instant){
+  if(q.t==="vf") return `<div class="q" data-k="${key}"><p>${q.q}</p><div class="opts vf">
+  <button data-v="1">Vertader</button><button data-v="0">Fals</button></div><div class="expl"></div></div>`;
+  const o=shuf(q.o.map((x,i)=>({x,i})));
+  return `<div class="q" data-k="${key}"><p>${q.q}</p><div class="opts">${o.map(z=>`<button data-i="${z.i}">${z.x}</button>`).join("")}</div><div class="expl"></div></div>`;
+}
+function judge(q,btn){
+  if(q.t==="vf") return (btn.dataset.v==="1")===q.v;
+  return btn.dataset.i==="0";
+}
+function explain(q,ok){
+  let s=(ok?"✔️ <b>Correcte.</b> ":"❌ <b>Incorrecte.</b> ");
+  if(q.t==="vf"){ s+= q.v ? "És vertader. "+(q.e||"") : "És fals. <b>Correcció:</b> "+q.c; }
+  else { s+= (ok?"":"La resposta correcta és: <b>"+q.o[0]+"</b>. ")+(q.e||""); }
+  return s;
+}
+function mark(div,q){
+  div.querySelectorAll("button").forEach(b=>{b.disabled=true;
+    const c=q.t==="vf"?((b.dataset.v==="1")===q.v):b.dataset.i==="0";
+    if(c)b.classList.add("right");});
+}
+function renderQuiz(id){
+  const t=T.find(x=>x.id===id),box=$("#qz-"+id);let done=0,ok=0;
+  box.innerHTML=t.q.map((q,i)=>qHTML(q,i)).join("");$("#sc-"+id).textContent=`0 / ${t.q.length}`;
+  box.querySelectorAll(".q").forEach(div=>{const q=t.q[+div.dataset.k];
+    div.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      const good=judge(q,b);if(!good)b.classList.add("wrong");mark(div,q);
+      const e=div.querySelector(".expl");e.innerHTML=explain(q,good);e.classList.add("show");
+      done++;if(good)ok++;$("#sc-"+id).textContent=`${ok} / ${t.q.length}`+(done===t.q.length?(ok===t.q.length?" 🎉 perfecte!":" · revisa les vermelles"):"");
+    });});
+}
+
+/* ---------- desenvolupament ---------- */
+$("#devs").innerHTML=DEV.map((d,i)=>`<div class="prob"><p><b>${i+1}. ${d.q}</b></p><textarea rows="4" placeholder="Escriu aquí la teva resposta..."></textarea>
+<div class="row"><button class="btn alt" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">Veure resposta model</button></div><div class="model box key">🔑 <b>Punts que has de tocar:</b>${d.a}</div></div>`).join("");
+
+/* ---------- problemes numèrics ---------- */
+const R=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
+const fmt=n=>n.toLocaleString("ca-ES",{maximumFractionDigits:2});
+const GEN={
+ pm:()=>{const cf=R(2,40,1)*1000,cvu=R(2,20),p=cvu+R(1,10);const q=cf/(p-cvu);
+  return {t:"Punt mort",e:`Un negoci té uns costos fixos de ${fmt(cf)} €, ven cada unitat a ${p} € i el cost variable unitari és de ${cvu} €. Calcula el punt mort (unitats).`,r:q,s:`Q* = CF/(P − CVu) = ${fmt(cf)}/(${p} − ${cvu}) = <b>${fmt(q)}</b> unitats. Comprovació: IT = ${p}·${fmt(q)} = ${fmt(p*q)} € = CT = ${fmt(cf)} + ${cvu}·${fmt(q)}.`}},
+ qb:()=>{const cf=R(5,30)*1000,cvu=R(2,15),p=cvu+R(2,8),b=R(5,40)*1000;const q=(cf+b)/(p-cvu);
+  return {t:"Unitats per a un benefici",e:`CF = ${fmt(cf)} €, P = ${p} €, CVu = ${cvu} €. Quantes unitats ha de vendre per guanyar ${fmt(b)} €?`,r:q,s:`Q = (CF + B)/(P − CVu) = (${fmt(cf)} + ${fmt(b)})/${p-cvu} = <b>${fmt(q)}</b>.`}},
+ ben:()=>{const cf=R(1,20)*500,cvu=R(2,20),p=Math.max(1,cvu+R(-3,12)),q=R(1,30)*100;const b=p*q-(cf+cvu*q);
+  return {t:"Benefici",e:`Una empresa ven ${fmt(q)} unitats a ${p} €. Té uns costos fixos de ${fmt(cf)} € i un cost variable unitari de ${cvu} €. Calcula el benefici (posa signe negatiu si són pèrdues).`,r:b,s:`IT = ${p}·${fmt(q)} = ${fmt(p*q)}; CT = ${fmt(cf)} + ${cvu}·${fmt(q)} = ${fmt(cf+cvu*q)}; B = <b>${fmt(b)} €</b> ${b<0?"(pèrdues)":"(beneficis)"}.`}},
+ cp:()=>{const cf=R(1,60)*500,cvu=R(1,15),pc=cvu+R(1,8),q=R(1,40)*Math.max(1,Math.round(cf/(pc-cvu)/20));const up=cf/(pc-cvu),cc=pc*q,cpp=cf+cvu*q;
+  return {t:"Comprar o produir",e:`Comprar una peça costa ${pc} €/u. Produir-la suposa ${fmt(cf)} € de costos fixos i ${cvu} €/u de cost variable. a) Calcula el llindar de producció. (Després mira què convé per a ${fmt(q)} unitats.)`,r:up,s:`Q<sub>UP</sub> = ${fmt(cf)}/(${pc} − ${cvu}) = <b>${fmt(up)}</b>. Per a ${fmt(q)} u: CC = ${fmt(cc)} €, CP = ${fmt(cpp)} € → <b>${cc<cpp?"comprar":cc>cpp?"produir":"indiferent"}</b>.`}},
+ pg:()=>{const q=R(20,80)*100,p=R(2,10),tr=R(2,6),h=R(6,8),d=20,ch=R(10,20),pg0=R(10,25)/10;const pg=q*p/(tr*h*d*ch),tv=(pg-pg0)/pg0*100;
+  return {t:"Productivitat global i taxa de variació",e:`Una empresa produeix ${fmt(q)} unitats al mes que ven a ${p} €. Hi treballen ${tr} persones, ${h} h/dia, ${d} dies/mes, amb un cost de ${ch} €/h. El mes anterior la PG va ser ${fmt(pg0)}. Calcula la TVPG (%).`,r:tv,s:`PG = (${fmt(q)}·${p})/(${tr}·${h}·${d}·${ch}) = ${fmt(q*p)}/${fmt(tr*h*d*ch)} = ${fmt(pg)}. TVPG = (${fmt(pg)} − ${fmt(pg0)})/${fmt(pg0)}·100 = <b>${fmt(tv)} %</b>.`}},
+ pl:()=>{const tr=R(2,10),q=R(10,90)*100,mq=R(1,5);const r=q/tr;
+  return {t:"Productivitat d'un factor",e:`Una fàbrica produeix ${fmt(q)} unitats al dia amb ${tr} treballadors i ${mq} màquines. Calcula la productivitat del factor treball.`,r:r,s:`P<sub>L</sub> = ${fmt(q)}/${tr} = <b>${fmt(r)}</b> unitats per treballador (i P<sub>K</sub> = ${fmt(q/mq)} per màquina).`}}
+};
+$("#probs").innerHTML=Object.keys(GEN).map(k=>`<div class="prob" id="p-${k}"></div>`).join("");
+function newProb(k){
+  const g=GEN[k](),el=$("#p-"+k);el._g=g;
+  el.innerHTML=`<b style="color:#0f766e">${g.t}</b><p>${g.e}</p><div class="row"><input type="number" step="any" placeholder="Resultat"><button class="btn" onclick="chk('${k}')">Comprovar</button><button class="btn alt" onclick="newProb('${k}')">Nou</button><button class="btn alt" onclick="sol('${k}')">Solució</button></div><div class="expl"></div>`;
+}
+function chk(k){const el=$("#p-"+k),v=parseFloat(el.querySelector("input").value.replace(",",".")),g=el._g,e=el.querySelector(".expl");
+  const ok=Math.abs(v-g.r)<=Math.max(0.011,Math.abs(g.r)*0.005);
+  e.innerHTML=(isNaN(v)?"Escriu un número.":ok?"✔️ <b>Correcte!</b> ":"❌ <b>No.</b> Torna-ho a provar o mira la solució.")+(ok?g.s:"");e.classList.add("show");}
+function sol(k){const el=$("#p-"+k),e=el.querySelector(".expl");e.innerHTML="🔑 "+el._g.s;e.classList.add("show");}
+Object.keys(GEN).forEach(newProb);
+
+/* ---------- examen ---------- */
+let EX=[];
+function startExam(){
+  EX=[];T.forEach(t=>shuf(t.q).slice(0,3).forEach(q=>EX.push({q,tid:t.id})));
+  EX=shuf(EX);
+  $("#examRes").innerHTML="";
+  $("#exam").innerHTML=EX.map((x,i)=>{const t=T.find(z=>z.id===x.tid);return `<div style="--c:${t.c}">`+qHTML(x.q,i).replace("<p>",`<p><span class="small">${i+1}. ${t.t}</span><br>`)+"</div>"}).join("")+
+   `<div class="row"><button class="btn" onclick="gradeExam()">Corregir examen</button></div>`;
+  $("#exam").querySelectorAll(".q").forEach(div=>div.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    div.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");}));
+}
+function gradeExam(){
+  const per={};let ok=0;
+  $("#exam").querySelectorAll(".q").forEach(div=>{const x=EX[+div.dataset.k],sel=div.querySelector("button.sel");
+    per[x.tid]=per[x.tid]||[0,0];per[x.tid][1]++;
+    const good=sel?judge(x.q,sel):false;if(good){ok++;per[x.tid][0]++}
+    if(sel&&!good)sel.classList.add("wrong");mark(div,x.q);
+    const e=div.querySelector(".expl");e.innerHTML=(sel?"":"⏺ Sense resposta. ")+explain(x.q,good);e.classList.add("show");});
+  const n=(ok/EX.length*10),col=n>=5?"#15803d":"#b91c1c";
+  const weak=T.filter(t=>per[t.id]&&per[t.id][0]/per[t.id][1]<0.67);
+  $("#examRes").innerHTML=`<div class="box" style="background:#fff;border:2px solid ${col}"><div class="grade" style="color:${col}">${n.toFixed(1).replace(".",",")} / 10</div><p>${ok} encerts de ${EX.length}</p>
+  ${T.map(t=>{const p=per[t.id];const pc=p?p[0]/p[1]*100:0;return `<div style="margin:6px 0"><span class="small">${t.t} · ${p[0]}/${p[1]}</span><div class="bar"><i style="width:${pc}%;background:${t.c}"></i></div></div>`}).join("")}
+  <p><b>Temes a repassar:</b> ${weak.length?weak.map(t=>`<a href="#${t.id}" style="color:${t.c}">${t.t}</a>`).join(" · "):"cap, molt bé! 🎉"}</p></div>`;
+  $("#examRes").scrollIntoView({behavior:"smooth"});
+}
+startExam();
+</script>
+</body>
+</html>
